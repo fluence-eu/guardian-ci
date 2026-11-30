@@ -14,6 +14,8 @@ gem 'guardian-ci', require: false, group: %i[development test]
 
 Then `bundle install`. The gem is published on [rubygems.org](https://rubygems.org/gems/guardian-ci), so no registry authentication is needed.
 
+**Prerequisite:** [CMake](https://cmake.org), to build the native extension of `rugged`, which `undercover` depends on (`brew install cmake` on macOS, `apt-get install cmake` on Debian/Ubuntu). Without it, `bundle install` fails with `CMake is required to build Rugged`.
+
 ### Configure SimpleCov in the consumer's spec_helper
 
 Coverage is collected as a SimpleCov side-effect during `bundle exec guardian-ci tests`, so the consumer must wire SimpleCov before any application or library code is loaded. Without this snippet, the `tests` step still runs green but no `coverage/coverage.json` is produced and the `ruby-gem-coverage-{measure,pr}` reusables have nothing to upload or diff.
