@@ -1,31 +1,22 @@
-AllCops:
-  TargetRubyVersion: 3.3
-  NewCops: enable
+# Omakase Ruby styling for Rails
+inherit_gem: { rubocop-rails-omakase: rubocop.yml }
+
+# Overwrite or add rules to create your own house style
+#
+# # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
+Layout/SpaceInsideArrayLiteralBrackets:
+  EnforcedStyle: no_space
 
 Style/StringLiterals:
   EnforcedStyle: single_quotes
+  Include:
+    - "**/*"
 
-Style/StringLiteralsInInterpolation:
-  EnforcedStyle: single_quotes
+Bundler/DuplicatedGem:
+  Enabled: true
 
-# The gemspec has 13 add_dependency lines plus metadata — the
-# block legitimately exceeds the default cap.
-Metrics/BlockLength:
-  Exclude:
-    - 'guardian-ci.gemspec'
-    - 'spec/**/*'
+Bundler/DuplicatedGroup:
+  Enabled: true
 
-# Bundler resolves `gem 'guardian-ci'` to `lib/guardian-ci.rb`,
-# so the hyphenated filename is mandatory and the snake_case rule
-# does not apply.
-Naming/FileName:
-  Exclude:
-    - 'lib/guardian-ci.rb'
-
-# Step group methods in Steps catalog have a default+report branch
-# each, with up to 3 step calls per branch — they intrinsically clock
-# at ~14 lines. Disable the cop for this file rather than scatter
-# `# rubocop:disable` directives.
-Metrics/MethodLength:
-  Exclude:
-    - 'lib/guardian/ci/steps.rb'
+Bundler/OrderedGems:
+  Enabled: true
