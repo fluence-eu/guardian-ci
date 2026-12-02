@@ -58,7 +58,7 @@ RSpec.describe Guardian::Ci::CLI do
           next unless %i[key keyreq].include?(type)
 
           expect(cmd.options).to have_key(name),
-            "expected `guardian-ci #{group}` to expose --#{name}"
+                                 "expected `guardian-ci #{group}` to expose --#{name}"
         end
       end
     end
