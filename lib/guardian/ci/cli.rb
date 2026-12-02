@@ -87,7 +87,7 @@ module Guardian
             next unless %i[key keyreq].include?(type)
 
             value = options[name.to_s]
-            acc[name] = value unless value.nil? || value == false
+            acc[name] = value if !value.nil? && value != false
           end
           runner.public_send(group, **kwargs)
           runner.report!
