@@ -100,7 +100,7 @@ module Guardian
       Guardian::Ci::Steps.instance_methods(false).each { |group| register_group_command(group) }
 
       desc 'install',
-           'Generate lib/tasks/guardian_ci.rake (Rails apps: use `bin/rails generate guardian_ci:install`)'
+        'Generate lib/tasks/guardian_ci.rake (Rails apps: use `bin/rails generate guardian_ci:install`)'
       option :force, type: :boolean, default: false, desc: 'Overwrite existing destination file'
       # Copy the gem rake-task template into the consumer at
       # `lib/tasks/guardian_ci.rake`.

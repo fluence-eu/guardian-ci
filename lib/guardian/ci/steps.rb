@@ -51,14 +51,14 @@ module Guardian
         Steps.ensure_report_dir if report
         if report
           step 'Security: brakeman',
-               "bundle exec brakeman --no-pager --format json --output #{REPORT_DIR}/brakeman.json"
+            "bundle exec brakeman --no-pager --format json --output #{REPORT_DIR}/brakeman.json"
           step 'Security: bundler-audit',
-               "bundle exec bundler-audit check --update | tee #{REPORT_DIR}/audit.txt"
+            "bundle exec bundler-audit check --update | tee #{REPORT_DIR}/audit.txt"
           step 'Security: ruby_audit',
-               "bundle exec ruby-audit check | tee #{REPORT_DIR}/ruby_audit.txt"
+            "bundle exec ruby-audit check | tee #{REPORT_DIR}/ruby_audit.txt"
         else
           step 'Security: brakeman',
-               'bundle exec brakeman --quiet --no-pager --exit-on-warn --exit-on-error'
+            'bundle exec brakeman --quiet --no-pager --exit-on-warn --exit-on-error'
           step 'Security: bundler-audit', 'bundle exec bundler-audit check --update'
           step 'Security: ruby_audit',    'bundle exec ruby-audit check'
         end
@@ -125,8 +125,8 @@ module Guardian
       def docs(build: false, report: false)
         if report
           step 'Docs: yardstick',
-               'bundle exec ruby -r guardian/ci/yardstick_runner ' \
-               "-e 'Guardian::Ci::YardstickRunner.run!'"
+            'bundle exec ruby -r guardian/ci/yardstick_runner ' \
+            "-e 'Guardian::Ci::YardstickRunner.run!'"
         elsif build
           step 'Docs: yard build', 'bundle exec yard doc'
         else
