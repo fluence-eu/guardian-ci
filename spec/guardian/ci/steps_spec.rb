@@ -40,10 +40,10 @@ RSpec.describe Guardian::Ci::Steps do
     it 'registers brakeman, bundler-audit, ruby_audit' do
       host.security
       expect(host.steps.map(&:first)).to eq([
-                                              'Security: brakeman',
+        'Security: brakeman',
                                               'Security: bundler-audit',
                                               'Security: ruby_audit'
-                                            ])
+      ])
     end
 
     it 'emits report-mode commands with output paths under tmp/guardian-report' do
